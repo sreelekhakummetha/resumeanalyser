@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Resume Analyzer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <header class="hero">
+      <div class="hero-content">
+        <h1>AI Resume Analyzer</h1>
+        <p>Upload your resume PDF and get instant, AI-powered insights.</p>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <section class="card upload-card">
+        <h2>Upload Resume</h2>
+        <p class="subtitle">Supported format: PDF</p>
+
+        <form id="resume-form">
+          <label for="resume" class="file-label">
+            <span id="file-label-text">Choose PDF resume</span>
+            <input type="file" id="resume" name="resume" accept="application/pdf" required />
+          </label>
+
+          <div class="field">
+            <label for="email">Email (optional)</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" />
+          </div>
+
+          <button type="submit" class="btn-primary">Analyze Resume</button>
+        </form>
+
+        <div id="status" class="status hidden"></div>
+      </section>
+
+      <section class="card result-card">
+        <h2>Analysis Report</h2>
+        <div id="result" class="result">
+          <p class="placeholder">Your report will appear here after analysis.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>AI Resume Analyzer &mdash; Powered by your favorite AI backend.</p>
+    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
